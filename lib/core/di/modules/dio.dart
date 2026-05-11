@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flowerecommeric/core/di/di.dart';
+import 'package:flowerecommeric/core/interceptor/token_interecptor.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -16,8 +17,9 @@ abstract class DioModule{
       'Content-Type':'application/json'
     };
     dio.options.baseUrl = Env.apiUrl;
-
+    dio.interceptors.add(getIt<TokenInterecptor>());
     dio.interceptors.add(getIt<PrettyDioLogger>());
+
   return dio;
   }
   @lazySingleton

@@ -1,12 +1,14 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flowerecommeric/core/di/di.dart';
+import 'package:flowerecommeric/core/providers/app_config_provider.dart';
 import 'package:flowerecommeric/core/route_manage/app_routes.dart';
 import 'package:flowerecommeric/core/route_manage/routes.dart';
 import 'package:flowerecommeric/core/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/l10n/app_localizations.dart';
-
+import 'package:provider/provider.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,24 +18,26 @@ void main() async{
   runApp(
       DevicePreview(
           builder: (_)=>
-          const Flowery()
+          ChangeNotifierProvider.value(
+              value: getIt<AppConfigProvider>(),
+              child:  Flowery())
       )
   );
 }
 
 class Flowery extends StatelessWidget {
-  const Flowery({super.key});
-
+   Flowery({super.key});
+late AppConfigProvider appConfigProvider;
   @override
   Widget build(BuildContext context) {
-
+appConfigProvider=Provider.of(context);
     return MaterialApp(
 
       debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.login,
       theme: AppTheme.lightTheme,
       onGenerateRoute: Routes.onGenerate,
-      locale: const Locale('en'),
+      locale:  Locale(appConfigProvider.selectedLocal),
       localizationsDelegates:
       AppLocalizations.localizationsDelegates,
       supportedLocales:

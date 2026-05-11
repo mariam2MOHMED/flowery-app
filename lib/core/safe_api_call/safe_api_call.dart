@@ -4,7 +4,7 @@ import '../errors/api_errors.dart';
 import '../errors/response_exceptions.dart';
 import '../result/result.dart';
 
-Future<Result<T>> safeApiCall<T>(Future<T> Function() call) async {
+Future<Result<T>> safeCall<T>(Future<T> Function() call) async {
   try {
     final response = await call();
     return SuccessResult(response);

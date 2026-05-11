@@ -13,11 +13,10 @@ abstract class ApiEndPoints {
   static const String productsByOccasionEndPoint='products?';
   static const String productsEndPoint = 'products';
 
-  static const String authEndPoint = 'auth/';
 
-  static const String loginEndPoint = '/signin';
+  static const String loginEndPoint = 'auth/signin';
 
-  static const String signupEndPoint = 'signup/';
+  static const String signupEndPoint = 'auth/signup';
 
   static const String forgetPasswordEndPoint = 'forgotPassword';
   static const String verfiyPasswordEndPoint = 'verifyResetCode';

@@ -4,6 +4,7 @@ abstract class AppRoutes{
   static const String login='/login';
   static const String forgetPassword='/forgetPassword';
   static const String bestSeller='/bestSeller';
+  static const String aboutUs='/aboutUs';
 
 
 }

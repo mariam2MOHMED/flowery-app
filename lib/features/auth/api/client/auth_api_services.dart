@@ -16,8 +16,8 @@ part 'auth_api_services.g.dart';
 abstract class AuthApiServices{
 @factoryMethod
 factory AuthApiServices(Dio dio)=_AuthApiServices;
-@POST(ApiEndPoints.authEndPoint+ApiEndPoints.signupEndPoint)
+@POST(ApiEndPoints.signupEndPoint)
   Future<RegisterResponse>signUp(@Body() RegisterRequest request);
-@POST(ApiEndPoints.authEndPoint+ApiEndPoints.loginEndPoint)
+@POST(ApiEndPoints.loginEndPoint)
 Future<LoginResponse>login(@Body() LoginRequest request);
 }

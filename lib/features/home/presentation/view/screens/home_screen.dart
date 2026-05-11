@@ -2,6 +2,7 @@ import 'package:flowerecommeric/core/l10n/app_localizations.dart';
 import 'package:flowerecommeric/core/theme/app_colors.dart';
 import 'package:flowerecommeric/features/home/presentation/view/widget/tabs/home_tab.dart';
 import 'package:flowerecommeric/features/home/presentation/view/widget/tabs/profile_tab.dart';
+import 'package:flowerecommeric/features/profile/presentation/views/screens/profile_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const HomeTab(),
     const CategoriesTab(),
     const CartTab(),
-    const ProfileTab(),
+    const ProfileScreen(),
 
   ];
   int currindex=0;
@@ -36,9 +37,7 @@ bottomNavigationBar: BottomNavigationBar(
     elevation: 1.0,
     onTap: (index){
       currindex=index;
-      setState(() {
-
-      });
+      setState(() {});
     },
     items: [
       BottomNavigationBarItem(icon: const Icon(CupertinoIcons.home),label: AppLocalizations.of(context)!.homeTab,),

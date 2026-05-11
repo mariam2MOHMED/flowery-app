@@ -5,13 +5,20 @@ import 'package:injectable/injectable.dart';
 @lazySingleton
 class TokenInterecptor extends Interceptor{
   final SecureStorageService _secureStorageService;
-  const TokenInterecptor(this._secureStorageService);
+   TokenInterecptor(this._secureStorageService);
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token =_secureStorageService.getToken();
-    if(token!=null){
+  Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    final token =await _secureStorageService.getToken();
+    if(token!=null&& token.isNotEmpty){
       options.headers['Authorization']='Bearer $token';
     }
-    super.onRequest(options, handler);
+    return handler.next(options);
+  }
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.response?.statusCode == 401) {
+      _secureStorageService.clearAll();
+    }
+    return handler.next(err);
   }
 }

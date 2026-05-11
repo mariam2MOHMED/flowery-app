@@ -13,7 +13,7 @@ class HomeRemoteDataSourceImpl implements
   @override
   Future<Result<HomeEntity>> getHomeData() {
 
-  return safeApiCall(()async{
+  return safeCall(()async{
     final home=await _homeClient.getHome();
     return home.toEntity();
   });

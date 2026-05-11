@@ -30,7 +30,7 @@ class _AuthApiServices implements AuthApiServices {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'auth/signup/',
+            'auth/signup',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -58,7 +58,7 @@ class _AuthApiServices implements AuthApiServices {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'auth//signin',
+            'auth/signin',
             queryParameters: queryParameters,
             data: _data,
           )

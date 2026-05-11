@@ -15,7 +15,7 @@ class AuthRemoteDataSourceImpl implements  AuthRemoteDataSource{
   const AuthRemoteDataSourceImpl(this._authApiServices);
   @override
   Future<Result<RegisterEntity>> signUp(RegisterRequest request) {
-   return safeApiCall(()async{
+   return safeCall(()async{
      final register=await _authApiServices.signUp(request);
      return register.toEntity();
    });
@@ -23,7 +23,7 @@ class AuthRemoteDataSourceImpl implements  AuthRemoteDataSource{
 
   @override
   Future<Result<LoginEntity>> login(LoginRequest request) {
-   return safeApiCall(()async{
+   return safeCall(()async{
      final login=await _authApiServices.login(request);
      return login.toEntity();
    });
