@@ -15,5 +15,10 @@ abstract class AppConstants {
   static const String left = "left";
 //
   static const String aboutApp = "about_app";
+  static const String localKey = "localKey";
+
+  static const String enLocal = "en";
+  static const String arLocal = "ar";
+
 }
 

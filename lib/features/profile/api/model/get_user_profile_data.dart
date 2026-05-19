@@ -77,8 +77,8 @@ class User {
   Map<String, dynamic> toJson() {
     return _$UserToJson(this);
   }
-  UserProfileData toEntity(){
-    return UserProfileData(id: Id!,
+  UserProfileEntity toEntity(){
+    return UserProfileEntity(id: Id!,
         firstName: firstName!,
         lastName: lastName!,
         email: email!, gender: gender!, phone: phone!, photo: photo!,

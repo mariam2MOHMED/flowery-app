@@ -1,3 +1,4 @@
+import 'package:flowerecommeric/core/theme/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 
 class BottomLanguageSheet extends StatelessWidget {
@@ -16,6 +17,14 @@ class BottomLanguageSheet extends StatelessWidget {
       ),
       child: Column(
         children: [
+Container(
+  width: 80.0,
+height: 4,
+  alignment: AlignmentDirectional.center,
+  decoration: BoxDecoration(
+    color: AppColors.gray,
+  ),
+),
 
         ],
       ),

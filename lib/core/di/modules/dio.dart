@@ -7,27 +7,33 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../constants/end_point_constants.dart';
 
 @module
-abstract class DioModule{
-  @lazySingleton
-  Dio provideDio(){
-    final dio= Dio(
+abstract class DioModule {
 
-    );
-    dio.options.headers={
-      'Content-Type':'application/json'
+  @lazySingleton
+  Dio provideDio(
+      TokenInterecptor tokenInterecptor,
+      PrettyDioLogger logger,
+      ) {
+
+    final dio = Dio();
+
+    dio.options.headers = {
+      'Content-Type': 'application/json',
     };
-    dio.options.baseUrl = Env.apiUrl;
-    dio.interceptors.add(getIt<TokenInterecptor>());
-    dio.interceptors.add(getIt<PrettyDioLogger>());
 
-  return dio;
+    dio.options.baseUrl = Env.apiUrl;
+
+    dio.interceptors.add(tokenInterecptor);
+    dio.interceptors.add(logger);
+
+    return dio;
   }
+
   @lazySingleton
-  PrettyDioLogger providePrettyDio(){
+  PrettyDioLogger providePrettyDio() {
     return PrettyDioLogger(
       responseHeader: true,
       requestHeader: true,
-
       responseBody: true,
       request: true,
       requestBody: true,

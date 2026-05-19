@@ -46,6 +46,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get status => 'Status: ';
 
   @override
+  String get change => 'Change';
+
+  @override
   String get inStock => 'In stock';
 
   @override

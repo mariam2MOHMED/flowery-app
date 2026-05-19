@@ -13,6 +13,7 @@ import '../../view_model/profile_cubit.dart';
 import '../../view_model/profile_intent.dart';
 import '../widgets/profile_section_header.dart';
 import '../widgets/profile_user_section.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -22,17 +23,48 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool isActive=false;
+  late final ProfileCubit cubit;
+
+  bool isActive = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    cubit = getIt<ProfileCubit>()
+      ..doIntent(
+        intent: const GetProfileUserIntent(),
+      );
+  }
+  Future<void> goToEditProfile() async {
+   final result=await  Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: const EditProfileScreen(),
+        ),
+      ),
+    );
+
+    if (result == true && mounted) {
+      cubit.doIntent(
+        intent: const GetProfileUserIntent(),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (BuildContext context) =>getIt<ProfileCubit>()..
-      doIntent(intent: const GetProfileUserIntent()),
+    return BlocProvider.value(
+      value: cubit,
       child:  Column(
         children: [
           SizedBox(height: 50.0,),
           ProfileSectionHeader(),
-          ProfileUserSection(),
+          ProfileUserSection(
+            onPressed: goToEditProfile,
+          ),
           SizedBox(height: 32.0,),
 ProfileMenuItem(
 widget: Icon(Icons.assignment_outlined,color: AppColors.black,size: 20,)

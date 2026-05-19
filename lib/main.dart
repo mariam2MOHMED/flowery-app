@@ -12,9 +12,10 @@ import 'package:provider/provider.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  debugDefaultTargetPlatformOverride = TargetPlatform.iOS; // أو Android
+  debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
 
   await configureDependencies();
+  await getIt<AppConfigProvider>().getLanguage();
   runApp(
       DevicePreview(
           builder: (_)=>

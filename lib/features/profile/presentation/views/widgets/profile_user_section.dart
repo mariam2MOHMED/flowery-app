@@ -1,3 +1,4 @@
+import 'package:flowerecommeric/core/route_manage/app_routes.dart';
 import 'package:flowerecommeric/core/theme/app_colors.dart';
 import 'package:flowerecommeric/core/theme/font_style.dart';
 import 'package:flowerecommeric/features/profile/domain/entity/user_profile_entity.dart';
@@ -12,25 +13,22 @@ import '../../view_model/profile_cubit.dart';
 import '../../view_model/profile_states.dart';
 
 class ProfileUserSection extends StatelessWidget {
-  const ProfileUserSection({super.key});
-
+  const ProfileUserSection({super.key,required this.onPressed});
+final void Function() onPressed;
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileCubit,ProfileState>(
       builder: (BuildContext context, state) {
-if(state.userProfileStateStatus.isInitial ||state.userProfileStateStatus.isLoading
-    ||state.userProfileStateStatus.isFailure ){
+
+if(state.userProfileStateStatus.isInitial ||state.userProfileStateStatus.isLoading ||state.userProfileStateStatus.isFailure
+     ){
   return SizedBox(
     width: 150,
     height: 150,
     child: LoadingAnimationWidget.inkDrop(color: AppColors.pink, size: 24.0),
   );
 }
-        final user = state.userProfileStateStatus.data??UserProfileData
-          (id: '', firstName: '', lastName: '', email: '',
-            gender: '', phone: '', photo: '', role: '', wishlist: [],
-            addresses: [], createdAt: '', resetCodeVerified: false,
-            passwordChangedAt: '');
+        final user = state.userProfileStateStatus.data!;
   return Column(
     children: [
       CircleAvatar(
@@ -45,7 +43,7 @@ if(state.userProfileStateStatus.isInitial ||state.userProfileStateStatus.isLoadi
         textAlign: TextAlign.center
         ,style:
           getBoldStyle(color: AppColors.black,fontSize: 18.0),),
-          IconButton(onPressed: (){}, icon: SvgPicture.asset(AssetsManager.knife,
+          IconButton(onPressed: onPressed , icon: SvgPicture.asset(AssetsManager.knife,
               width: 16,height: 16.0,fit: BoxFit.cover,))
         ],
       ),

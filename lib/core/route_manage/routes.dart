@@ -1,6 +1,11 @@
+import 'package:flowerecommeric/core/di/di.dart';
 import 'package:flowerecommeric/core/route_manage/app_routes.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile_cubit.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile_intent.dart';
+import 'package:flowerecommeric/features/profile/presentation/views/screens/edit_profile_screen.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/widgets/about_section_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../features/auth/presentation/screens/forget_password/forgget_password_screen.dart';
 import '../../features/auth/presentation/screens/login/login_screen.dart';
@@ -21,8 +26,13 @@ abstract class Routes{
       case AppRoutes.aboutUs:
         return MaterialPageRoute(builder: (context )=>
         const AboutSectionWidget());
+      case AppRoutes.editProfile:
+        return MaterialPageRoute(
+          builder: (_) =>  const EditProfileScreen(),
+
+        );
       case AppRoutes.bestSeller:
-        final bestSellers=setting.arguments as List<ProductEntity>;
+        final bestSellers=setting.arguments as List<ProductEntity>? ??[];
         return MaterialPageRoute(builder: (context )=>
          BestSellerScreen(
           bestSeller: bestSellers,

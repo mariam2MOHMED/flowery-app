@@ -8,7 +8,7 @@ import '../repo/profile_repo.dart';
 class GetProfileDataUseCase{
   final ProfileRepo _profileRepo;
   const GetProfileDataUseCase(this._profileRepo);
-  Future<Result<UserProfileData>> getUserData() async{
+  Future<Result<UserProfileEntity>> getUserData() async{
     return await _profileRepo.getUserData();
   }
 }

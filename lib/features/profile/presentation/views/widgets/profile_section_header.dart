@@ -4,7 +4,6 @@ import 'package:flowerecommeric/core/theme/font_style.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import '../../../../../core/constants/assets_constants.dart';
 
 class ProfileSectionHeader extends StatelessWidget {

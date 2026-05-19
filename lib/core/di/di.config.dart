@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:image_picker/image_picker.dart' as _i183;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart' as _i528;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -59,16 +60,23 @@ import '../../features/profile/data/data_source/profile_data_soure.dart'
     as _i1016;
 import '../../features/profile/data/repo_impl/profile_repo_impl.dart' as _i481;
 import '../../features/profile/domain/repo/profile_repo.dart' as _i364;
+import '../../features/profile/domain/use_case/change_password_use_case.dart'
+    as _i342;
+import '../../features/profile/domain/use_case/edit_profile_use_case.dart'
+    as _i99;
 import '../../features/profile/domain/use_case/get_about_us_use_case.dart'
     as _i638;
 import '../../features/profile/domain/use_case/get_profile_data_use_case.dart'
     as _i280;
+import '../../features/profile/domain/use_case/upload_photo_use_case.dart'
+    as _i970;
 import '../../features/profile/presentation/view_model/profile_cubit.dart'
     as _i542;
 import '../interceptor/token_interecptor.dart' as _i931;
 import '../local_storage/secure_storage.dart' as _i146;
 import '../providers/app_config_provider.dart' as _i56;
 import 'modules/dio.dart' as _i916;
+import 'modules/image_picker_module.dart' as _i321;
 import 'modules/shared_preference_module.dart' as _i890;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -80,18 +88,29 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final sharedPrefModule = _$SharedPrefModule();
     final dioModule = _$DioModule();
+    final imagePickerModule = _$ImagePickerModule();
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => sharedPrefModule.provideSharedPref(),
       preResolve: true,
     );
-    gh.singleton<_i56.AppConfigProvider>(() => _i56.AppConfigProvider());
-    gh.lazySingleton<_i361.Dio>(() => dioModule.provideDio());
     gh.lazySingleton<_i528.PrettyDioLogger>(() => dioModule.providePrettyDio());
+    gh.lazySingleton<_i183.ImagePicker>(
+      () => imagePickerModule.provideImagePicker(),
+    );
     gh.lazySingleton<_i146.SecureStorageService>(
       () => _i146.SecureStorageService(),
     );
     gh.lazySingleton<_i931.TokenInterecptor>(
       () => _i931.TokenInterecptor(gh<_i146.SecureStorageService>()),
+    );
+    gh.singleton<_i56.AppConfigProvider>(
+      () => _i56.AppConfigProvider(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => dioModule.provideDio(
+        gh<_i931.TokenInterecptor>(),
+        gh<_i528.PrettyDioLogger>(),
+      ),
     );
     gh.factory<_i896.AuthApiServices>(
       () => _i896.AuthApiServices(gh<_i361.Dio>()),
@@ -137,11 +156,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i678.UpdateCartQuantityUseCase>(
       () => _i678.UpdateCartQuantityUseCase(gh<_i379.CartRepo>()),
     );
+    gh.factory<_i342.ChangePasswordUseCase>(
+      () => _i342.ChangePasswordUseCase(gh<_i364.ProfileRepo>()),
+    );
+    gh.factory<_i99.EditProfileUseCase>(
+      () => _i99.EditProfileUseCase(gh<_i364.ProfileRepo>()),
+    );
     gh.factory<_i638.GetAboutUsUseCase>(
       () => _i638.GetAboutUsUseCase(gh<_i364.ProfileRepo>()),
     );
     gh.factory<_i280.GetProfileDataUseCase>(
       () => _i280.GetProfileDataUseCase(gh<_i364.ProfileRepo>()),
+    );
+    gh.factory<_i970.UploadPhotoUseCase>(
+      () => _i970.UploadPhotoUseCase(gh<_i364.ProfileRepo>()),
     );
     gh.factory<_i607.AuthRepo>(
       () => _i206.AuthRepoImpl(gh<_i364.AuthRemoteDataSource>()),
@@ -161,6 +189,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i542.ProfileCubit(
         gh<_i280.GetProfileDataUseCase>(),
         gh<_i638.GetAboutUsUseCase>(),
+        gh<_i970.UploadPhotoUseCase>(),
+        gh<_i99.EditProfileUseCase>(),
+        gh<_i342.ChangePasswordUseCase>(),
       ),
     );
     gh.factory<_i973.LoginUseCase>(
@@ -185,3 +216,5 @@ extension GetItInjectableX on _i174.GetIt {
 class _$SharedPrefModule extends _i890.SharedPrefModule {}
 
 class _$DioModule extends _i916.DioModule {}
+
+class _$ImagePickerModule extends _i321.ImagePickerModule {}

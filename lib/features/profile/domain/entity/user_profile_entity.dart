@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-class UserProfileData extends Equatable {
+class UserProfileEntity extends Equatable {
   final String id;
   final String firstName;
   final String lastName;
@@ -15,7 +15,7 @@ class UserProfileData extends Equatable {
   final bool resetCodeVerified;
   final String passwordChangedAt;
 
-  const UserProfileData({
+  const UserProfileEntity({
     required this.id,
     required this.firstName,
     required this.lastName,

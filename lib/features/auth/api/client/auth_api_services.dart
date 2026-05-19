@@ -20,4 +20,6 @@ factory AuthApiServices(Dio dio)=_AuthApiServices;
   Future<RegisterResponse>signUp(@Body() RegisterRequest request);
 @POST(ApiEndPoints.loginEndPoint)
 Future<LoginResponse>login(@Body() LoginRequest request);
+
+
 }

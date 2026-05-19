@@ -170,6 +170,12 @@ abstract class AppLocalizations {
   /// **'Status: '**
   String get status;
 
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
   /// No description provided for @inStock.
   ///
   /// In en, this message translates to:

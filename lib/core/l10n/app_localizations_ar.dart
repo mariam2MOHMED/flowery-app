@@ -46,6 +46,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get status => 'الحالة: ';
 
   @override
+  String get change => 'تغير';
+
+  @override
   String get inStock => 'متوفر';
 
   @override
