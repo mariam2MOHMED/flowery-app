@@ -1,7 +1,7 @@
 import 'package:flowerecommeric/core/di/di.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_cubit.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_intent.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_states.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_cubit.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_intent.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

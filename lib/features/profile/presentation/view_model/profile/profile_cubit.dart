@@ -10,16 +10,16 @@ import 'package:flowerecommeric/features/profile/domain/entity/about_us/about_se
 import 'package:flowerecommeric/features/profile/domain/use_case/change_password_use_case.dart';
 import 'package:flowerecommeric/features/profile/domain/use_case/edit_profile_use_case.dart';
 import 'package:flowerecommeric/features/profile/domain/use_case/upload_photo_use_case.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_intent.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_states.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_intent.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_states.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../domain/entity/user_profile_entity.dart';
-import '../../domain/use_case/get_about_us_use_case.dart';
-import '../../domain/use_case/get_profile_data_use_case.dart';
+import '../../../domain/entity/user_profile_entity.dart';
+import '../../../domain/use_case/get_about_us_use_case.dart';
+import '../../../domain/use_case/get_profile_data_use_case.dart';
 @injectable
 class ProfileCubit extends Cubit<ProfileState>{
   final GetProfileDataUseCase  _getProfileDataUseCase;
@@ -27,22 +27,20 @@ class ProfileCubit extends Cubit<ProfileState>{
   final GetAboutUsUseCase _aboutUsUseCase;
   final UploadPhotoUseCase _photoUseCase;
   final EditProfileUseCase _editProfileUseCase;
-  final ChangePasswordUseCase _changePasswordUseCase;
+
   late TextEditingController firstName;
   late TextEditingController lastName;
   late TextEditingController email;
   late TextEditingController phone;
-  late TextEditingController oldPassword;
-  late TextEditingController newPassword;
+
 
   ProfileCubit(this._getProfileDataUseCase,this._aboutUsUseCase,this._photoUseCase,
-     this._editProfileUseCase,this._changePasswordUseCase):super(const ProfileState()) {
+     this._editProfileUseCase):super(const ProfileState()) {
   firstName = TextEditingController();
   lastName = TextEditingController();
   email = TextEditingController();
   phone = TextEditingController();
-  oldPassword=TextEditingController();
-  newPassword=TextEditingController();
+
   }
   Future<void> doIntent({required ProfileIntent intent}) async {
     switch (intent) {
@@ -62,11 +60,6 @@ class ProfileCubit extends Cubit<ProfileState>{
         await _editProfile();
         break;
 
-      case ChangePasswordIntent():
-        await _changePassword(intent.request);
-        break;
-      case IsTypingPasswordIntent():
-        _isTyping();
     }
   }
 
@@ -171,37 +164,15 @@ switch(result){
 }
   }
 
-  Future<void> _changePassword(ResetPasswordRequest request) async{
-    emit(state.copyWith(
-      changePasswordStateStatus: const StateStatus.loading()
-    ));
-    final result=await _changePasswordUseCase.changePassword(request);
-    switch(result){
-      
-      case SuccessResult<ResetPasswordResponse>():
-        emit(state.copyWith(
-           changePasswordStateStatus: StateStatus.success(result.data)
-        ));
-      case FailedResult<ResetPasswordResponse>():
-        emit(state.copyWith(
-            changePasswordStateStatus: StateStatus.failure(ResponseException(message: result.error))
-        ));
-    }
-  }
   @override
   Future<void> close() {
     firstName.dispose();
     lastName.dispose();
     email.dispose();
     phone.dispose();
+
     return super.close();
   }
 
-  void _isTyping() {
-    final isFilled=oldPassword.text.isNotEmpty &&newPassword.text.isNotEmpty;
-    emit(state.copyWith(
-      isTypingPassword: isFilled
-    ));
-  }
 
 }

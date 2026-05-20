@@ -9,11 +9,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-
+FlutterWindowManager.addFlags
+  (FlutterWindowManager.FLAG_SECURE);
   await configureDependencies();
   await getIt<AppConfigProvider>().getLanguage();
   runApp(

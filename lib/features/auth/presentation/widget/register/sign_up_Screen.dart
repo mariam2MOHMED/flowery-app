@@ -7,15 +7,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/route_manage/app_routes.dart';
+import '../../../../../core/security/secure_screen_andriod.dart';
+import '../../../../../core/security/secure_screen_ios.dart';
 import '../../view_model/register/register_cubit.dart';
 import '../../view_model/register/register_event.dart';
 import '../../view_model/register/register_state.dart';
 import 'gender_section.dart';
 import 'sign_up_user_info.dart';
 
-class SignUpScreenBody extends StatelessWidget {
+class SignUpScreenBody extends StatefulWidget {
   const SignUpScreenBody({super.key});
 
+  @override
+  State<SignUpScreenBody> createState() => _SignUpScreenBodyState();
+}
+
+class _SignUpScreenBodyState extends State<SignUpScreenBody> with SecureScreenAndriod, SecureScreenIos{
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<RegisterCubit>();

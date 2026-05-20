@@ -1,7 +1,7 @@
 import 'package:flowerecommeric/core/di/di.dart';
 import 'package:flowerecommeric/core/route_manage/app_routes.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_cubit.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_intent.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_cubit.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_intent.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/screens/edit_profile_screen.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/widgets/about_section_widget.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +13,7 @@ import '../../features/auth/presentation/screens/register/signup_screen.dart';
 import '../../features/home/domain/entity/product_entity.dart';
 import '../../features/home/presentation/view/screens/best_seller_screen.dart';
 import '../../features/home/presentation/view/screens/home_screen.dart';
+import '../../features/profile/presentation/views/screens/change_password_screen.dart';
 import '../l10n/app_localizations.dart';
 
 
@@ -31,6 +32,9 @@ abstract class Routes{
           builder: (_) =>  const EditProfileScreen(),
 
         );
+      case AppRoutes.changePassword:
+        return MaterialPageRoute(builder: (context )=>
+        const ChangePasswordScreen());
       case AppRoutes.bestSeller:
         final bestSellers=setting.arguments as List<ProductEntity>? ??[];
         return MaterialPageRoute(builder: (context )=>

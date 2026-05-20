@@ -9,8 +9,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../../../core/constants/assets_constants.dart';
-import '../../view_model/profile_cubit.dart';
-import '../../view_model/profile_states.dart';
+import '../../view_model/profile/profile_cubit.dart';
+import '../../view_model/profile/profile_states.dart';
 
 class ProfileUserSection extends StatelessWidget {
   const ProfileUserSection({super.key,required this.onPressed});

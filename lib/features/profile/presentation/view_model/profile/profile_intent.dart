@@ -22,11 +22,3 @@ final class EditProfileUserIntent implements ProfileIntent{
 
   const EditProfileUserIntent();
 }
-final class IsTypingPasswordIntent implements ProfileIntent{
-
-  const IsTypingPasswordIntent();
-}
-final class ChangePasswordIntent implements ProfileIntent{
-  final ResetPasswordRequest request;
-  const ChangePasswordIntent(this.request);
-}

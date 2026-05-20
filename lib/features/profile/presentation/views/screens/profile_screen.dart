@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../view_model/profile_cubit.dart';
-import '../../view_model/profile_intent.dart';
+import '../../view_model/profile/profile_cubit.dart';
+import '../../view_model/profile/profile_intent.dart';
 import '../widgets/profile_section_header.dart';
 import '../widgets/profile_user_section.dart';
 import 'edit_profile_screen.dart';

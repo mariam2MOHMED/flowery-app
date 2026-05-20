@@ -1,9 +1,10 @@
 import 'package:flowerecommeric/core/enum/gender.dart';
 import 'package:flowerecommeric/core/l10n/app_localizations.dart';
+import 'package:flowerecommeric/core/route_manage/app_routes.dart';
 import 'package:flowerecommeric/core/theme/app_colors.dart';
 import 'package:flowerecommeric/core/theme/font_style.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_cubit.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_states.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_cubit.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,9 +20,17 @@ class PasswordGenderSection extends StatelessWidget {
           decoration: InputDecoration(
               labelText: AppLocalizations.of(context)!.email,
               hintText: AppLocalizations.of(context)!.enterLastName,
-              suffixIcon: GestureDetector(child: Text(
-                AppLocalizations.of(context)!.change,
-                style: getMediumStyle(color: AppColors.pink),))
+              suffixIcon: GestureDetector(
+
+                  onTap: (){
+Navigator.of(context).pushNamed(AppRoutes.changePassword);
+                  },
+                  child: Align(
+                    alignment: AlignmentGeometry.centerEnd,
+                child: Text(
+                  AppLocalizations.of(context)!.change,
+                  style: getMediumStyle(color: AppColors.pink),),
+              ))
           ),
           obscureText: true,
           obscuringCharacter: '★',

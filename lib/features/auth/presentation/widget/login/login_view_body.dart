@@ -1,4 +1,6 @@
 import 'package:flowerecommeric/core/route_manage/app_routes.dart';
+import 'package:flowerecommeric/core/security/secure_screen_andriod.dart';
+import 'package:flowerecommeric/core/security/secure_screen_ios.dart';
 import 'package:flowerecommeric/core/theme/app_colors.dart';
 import 'package:flowerecommeric/features/auth/presentation/view_model/login/login_cubit.dart';
 import 'package:flowerecommeric/features/auth/presentation/view_model/login/login_state.dart';
@@ -13,9 +15,14 @@ import '../../../../../core/l10n/app_localizations.dart';
 import '../../view_model/login/login_intent.dart';
 import 'donot_have_account_section.dart';
 
-class LoginViewBody extends StatelessWidget {
+class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
 
+  @override
+  State<LoginViewBody> createState() => _LoginViewBodyState();
+}
+
+class _LoginViewBodyState extends State<LoginViewBody>with SecureScreenAndriod, SecureScreenIos{
   @override
   Widget build(BuildContext context) {
     return
@@ -110,7 +117,7 @@ BlocBuilder<LoginCubit,LoginState>(
                 )
             ),
             onPressed: (){
-              
+
             },
             child: Text(AppLocalizations.of(context)!.continueAsGuest)),
         const SizedBox(height: 16.0,),

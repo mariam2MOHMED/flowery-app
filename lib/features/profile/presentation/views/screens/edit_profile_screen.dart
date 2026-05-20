@@ -1,6 +1,6 @@
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_cubit.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_intent.dart';
-import 'package:flowerecommeric/features/profile/presentation/view_model/profile_states.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_cubit.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_intent.dart';
+import 'package:flowerecommeric/features/profile/presentation/view_model/profile/profile_states.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/widgets/edit_profile_section.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/widgets/password_gender_section.dart';
 import 'package:flowerecommeric/features/profile/presentation/views/widgets/user_profile_photo_section.dart';

@@ -70,8 +70,10 @@ import '../../features/profile/domain/use_case/get_profile_data_use_case.dart'
     as _i280;
 import '../../features/profile/domain/use_case/upload_photo_use_case.dart'
     as _i970;
-import '../../features/profile/presentation/view_model/profile_cubit.dart'
-    as _i542;
+import '../../features/profile/presentation/view_model/change_password/change_password_cubit.dart'
+    as _i534;
+import '../../features/profile/presentation/view_model/profile/profile_cubit.dart'
+    as _i191;
 import '../interceptor/token_interecptor.dart' as _i931;
 import '../local_storage/secure_storage.dart' as _i146;
 import '../providers/app_config_provider.dart' as _i56;
@@ -185,13 +187,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i197.GetAllCartItemsUseCase>(),
       ),
     );
-    gh.factory<_i542.ProfileCubit>(
-      () => _i542.ProfileCubit(
+    gh.factory<_i534.ChangePasswordCubit>(
+      () => _i534.ChangePasswordCubit(
+        gh<_i342.ChangePasswordUseCase>(),
+        gh<_i146.SecureStorageService>(),
+      ),
+    );
+    gh.factory<_i191.ProfileCubit>(
+      () => _i191.ProfileCubit(
         gh<_i280.GetProfileDataUseCase>(),
         gh<_i638.GetAboutUsUseCase>(),
         gh<_i970.UploadPhotoUseCase>(),
         gh<_i99.EditProfileUseCase>(),
-        gh<_i342.ChangePasswordUseCase>(),
       ),
     );
     gh.factory<_i973.LoginUseCase>(
