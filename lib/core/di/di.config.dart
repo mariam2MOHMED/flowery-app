@@ -16,6 +16,27 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart' as _i528;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/address/api/client/address_client.dart' as _i620;
+import '../../features/address/api/data_source/address_data_source_impl.dart'
+    as _i680;
+import '../../features/address/data/data_source/address_data_source.dart'
+    as _i690;
+import '../../features/address/data/repo/address_Repo_impl.dart' as _i782;
+import '../../features/address/domain/repo/address_repo.dart' as _i366;
+import '../../features/address/domain/use_case/add_address_use_case.dart'
+    as _i950;
+import '../../features/address/domain/use_case/delete_address_use_case.dart'
+    as _i864;
+import '../../features/address/domain/use_case/get_all_addresses_use_case.dart'
+    as _i437;
+import '../../features/address/domain/use_case/get_all_governorates_use_case.dart'
+    as _i167;
+import '../../features/address/domain/use_case/get_all_states_use_case.dart'
+    as _i98;
+import '../../features/address/domain/use_case/update_address_use_case.dart'
+    as _i321;
+import '../../features/address/presentation/view_model/address/address_cubit.dart'
+    as _i617;
 import '../../features/auth/api/client/auth_api_services.dart' as _i896;
 import '../../features/auth/api/data_source_impl/auth_data_source_impl.dart'
     as _i557;
@@ -114,6 +135,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i528.PrettyDioLogger>(),
       ),
     );
+    gh.factory<_i620.AddressClient>(() => _i620.AddressClient(gh<_i361.Dio>()));
     gh.factory<_i896.AuthApiServices>(
       () => _i896.AuthApiServices(gh<_i361.Dio>()),
     );
@@ -127,6 +149,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i851.CartDataSource>(
       () => _i631.CartDataSourceImpl(gh<_i5.CartClientServices>()),
+    );
+    gh.factory<_i690.AddressDataSource>(
+      () => _i680.AddressDataSourceImpl(gh<_i620.AddressClient>()),
+    );
+    gh.factory<_i366.AddressRepo>(
+      () => _i782.AddressRepoImpl(gh<_i690.AddressDataSource>()),
     );
     gh.factory<_i1016.ProfileDataSource>(
       () => _i473.ProfileDataSourceImpl(gh<_i530.ProfileClient>()),
@@ -173,6 +201,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i970.UploadPhotoUseCase>(
       () => _i970.UploadPhotoUseCase(gh<_i364.ProfileRepo>()),
     );
+    gh.factory<_i950.AddAddressUseCase>(
+      () => _i950.AddAddressUseCase(gh<_i366.AddressRepo>()),
+    );
+    gh.factory<_i864.DeleteAddressUseCase>(
+      () => _i864.DeleteAddressUseCase(gh<_i366.AddressRepo>()),
+    );
+    gh.factory<_i437.GetAllAddressesUseCase>(
+      () => _i437.GetAllAddressesUseCase(gh<_i366.AddressRepo>()),
+    );
+    gh.factory<_i167.GetAllGovernoratesUseCase>(
+      () => _i167.GetAllGovernoratesUseCase(gh<_i366.AddressRepo>()),
+    );
+    gh.factory<_i98.GetAllStatesUseCase>(
+      () => _i98.GetAllStatesUseCase(gh<_i366.AddressRepo>()),
+    );
+    gh.factory<_i321.UpdateAddressUseCase>(
+      () => _i321.UpdateAddressUseCase(gh<_i366.AddressRepo>()),
+    );
     gh.factory<_i607.AuthRepo>(
       () => _i206.AuthRepoImpl(gh<_i364.AuthRemoteDataSource>()),
     );
@@ -199,6 +245,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i638.GetAboutUsUseCase>(),
         gh<_i970.UploadPhotoUseCase>(),
         gh<_i99.EditProfileUseCase>(),
+      ),
+    );
+    gh.factory<_i617.AddressCubit>(
+      () => _i617.AddressCubit(
+        gh<_i167.GetAllGovernoratesUseCase>(),
+        gh<_i98.GetAllStatesUseCase>(),
+        gh<_i950.AddAddressUseCase>(),
+        gh<_i321.UpdateAddressUseCase>(),
+        gh<_i864.DeleteAddressUseCase>(),
+        gh<_i437.GetAllAddressesUseCase>(),
       ),
     );
     gh.factory<_i973.LoginUseCase>(

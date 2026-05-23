@@ -7,6 +7,7 @@ import 'package:flowerecommeric/features/profile/presentation/views/screens/prof
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../../../../address/presentation/view/screens/test.dart';
 import '../widget/tabs/cart_tab.dart';
 import '../widget/tabs/categories_tab.dart';
 
@@ -21,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Widget>screens=[
     const HomeTab(),
     const CategoriesTab(),
-    const CartTab(),
+    const Test(),
     const ProfileScreen(),
 
   ];
